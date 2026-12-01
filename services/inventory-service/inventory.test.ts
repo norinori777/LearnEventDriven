@@ -1,8 +1,8 @@
-const test = require('node:test');
-const assert = require('node:assert/strict');
-const { createInventory } = require('./inventory');
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { createInventory } from './inventory.js';
 
-function orderEvent(eventId, quantity) {
+function orderEvent(eventId: string, quantity: number) {
   return {
     eventId,
     eventType: 'OrderCreated',

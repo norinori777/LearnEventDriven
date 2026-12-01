@@ -4,9 +4,18 @@
   "version": "1.0.0",
   "description": "A minimal order and inventory event-driven microservices demo",
   "scripts": {
-    "test": "node --test"
+    "build": "tsc --project tsconfig.json",
+    "test": "npm run build && node --test dist/services/inventory-service/inventory.test.js"
   },
   "dependencies": {
     "@confluentinc/kafka-javascript": "1.11.0"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.3",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
   }
 }

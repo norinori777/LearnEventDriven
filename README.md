@@ -12,7 +12,7 @@ Docker Desktop（Docker Compose を含む）が必要です。リポジトリの
 docker compose up --build
 ```
 
-Kafka が healthy になってから2つのサービスが起動します。初回はイメージと依存パッケージのダウンロードに時間がかかります。
+Kafka が healthy になると、Compose が `orders` トピックを作成してから2つのサービスを起動します。初回はイメージと依存パッケージのダウンロードに時間がかかります。
 
 ## 注文を送る
 
@@ -53,10 +53,13 @@ docker compose logs -f order-service inventory-service
 npm test
 ```
 
+`npm run build` を実行すると、TypeScript の型チェックと JavaScript へのビルドを行います。生成されたファイルは `dist/` に出力されます。
+
 ## 構成と注意点
 
 - Apache Kafka 4.4.0（KRaft、単一ノード）
 - Node.js 24 と Confluent の Kafka JavaScript クライアント 1.11.0
+- TypeScript で記述し、Docker イメージのビルド時に JavaScript へコンパイル
 - 注文 API: `http://localhost:3000`
 - 在庫 API: `http://localhost:3001`
 - 在庫データはメモリ上だけに保持されます。サービスを再起動すると初期値に戻るため、本番向けの永続化・冗長化・認証・トランザクション処理は含みません。
