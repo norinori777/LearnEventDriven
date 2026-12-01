@@ -1,0 +1,12 @@
+{
+  "name": "learn-event-driven",
+  "private": true,
+  "version": "1.0.0",
+  "description": "A minimal order and inventory event-driven microservices demo",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@confluentinc/kafka-javascript": "1.11.0"
+  }
+}
